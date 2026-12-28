@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Our Memories • 2019 — 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #1c100d;
+      --mocha: #38231d;
+      --krem: #fff8f5;
+      --blush: #f9d5e3;
+      --rose: #e593b2;
+      --garis: rgba(249, 213, 227, 0.28);
+      --bg-utama:
+        radial-gradient(circle at 20% 20%, rgba(229, 147, 178, 0.24), transparent 44%),
+        radial-gradient(circle at 80% 80%, rgba(249, 213, 227, 0.16), transparent 48%),
+        linear-gradient(155deg, #170d0b 0%, #311f1a 52%, #1e120f 100%);
+      --teks: #fff8f5;
+      --teks-aksen: #f9d5e3;
+      --chip-bg: rgba(28, 16, 13, 0.78);
+      --chip-teks: #f9d5e3;
+      --chip-aktif-bg: #e593b2;
+      --chip-aktif-teks: #1c100d;
+      --ticker-bg: rgba(22, 12, 10, 0.88);
+      --blob-1: #e593b2;
+      --blob-2: #8c5246;
+      --vignette: rgba(12, 6, 5, 0.68);
+      --kartu-bg: linear-gradient(165deg, #fff8f5 0%, #f9d5e3 100%);
+      --drawer-bg: linear-gradient(180deg, #35201b, #1d110e);
+      --intro-bg: linear-gradient(160deg, #190e0c, #36221c);
+      --filter-foto: contrast(1.03) saturate(1.06);
+    }
+
+    body.terang {
+      --bg-utama:
+        radial-gradient(circle at 18% 18%, rgba(255, 143, 198, 0.42), transparent 48%),
+        radial-gradient(circle at 84% 82%, rgba(125, 200, 255, 0.45), transparent 52%),
+        linear-gradient(155deg, #ffe7f3 0%, #e7f3ff 54%, #ffd9ec 100%);
+      --teks: #23304d;
+      --teks-aksen: #9b3d72;
+      --garis: rgba(89, 130, 196, 0.34);
+      --chip-bg: rgba(255, 255, 255, 0.78);
+      --chip-teks: #23304d;
+      --chip-aktif-bg: #ff8ec7;
+      --chip-aktif-teks: #1f2942;
+      --ticker-bg: rgba(255, 245, 251, 0.86);
+      --blob-1: #ff99cc;
+      --blob-2: #7ec8ff;
+      --vignette: rgba(130, 178, 232, 0.28);
+      --kartu-bg: linear-gradient(165deg, #ffffff 0%, #ffe0f0 55%, #d9efff 100%);
+      --drawer-bg: linear-gradient(180deg, #ffe8f4, #e5f2ff);
+      --intro-bg: linear-gradient(155deg, #ffd8ec 0%, #dff0ff 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--teks);
+      background: var(--bg-utama);
+      transition: background 0.45s ease, color 0.35s ease;
+    }
+
+    .ambient-shadow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 40%, var(--vignette) 100%),
+        radial-gradient(ellipse at 16% 24%, rgba(255, 153, 204, 0.16), transparent 42%),
+        radial-gradient(ellipse at 84% 76%, rgba(126, 200, 255, 0.16), transparent 46%);
+    }
+
+    .blob-bayangan {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 2;
+      filter: blur(56px);
+      opacity: 0.36;
+      animation: goyangBayangan 12s ease-in-out infinite alternate;
+    }
+
+    .blob-1 { width: 290px; height: 290px; top: 10%; left: 8%; background: var(--blob-1); }
+    .blob-2 { width: 340px; height: 340px; bottom: 8%; right: 6%; background: var(--blob-2); animation-delay: -5s; }
+
+    @keyframes goyangBayangan {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, -18px, 0) scale(1.12); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* HEADER */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 18px;
+      z-index: 30;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+      white-space: nowrap;
+    }
+
+    .brand span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      color: var(--teks-aksen);
+      margin-left: 8px;
+      opacity: 0.92;
+    }
+
+    .aksi { display: flex; align-items: center; gap: 6px; }
+
+    .btn-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--garis);
+      background: var(--chip-bg);
+      color: var(--chip-teks);
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .btn-chip.utama {
+      background: var(--chip-aktif-bg);
+      color: var(--chip-aktif-teks);
+      border-color: var(--chip-aktif-bg);
+      font-weight: 600;
+    }
+
+    /* BAR BAB (CHAPTER) */
+    .chapter-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 12px 4px;
+      z-index: 20;
+    }
+
+    .chapter-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teks-aksen);
+      letter-spacing: 0.5px;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    /* PANGGUNG ORBIT 3D SPOTLIGHT */
+    .stage-orbit {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      perspective: 1400px;
+      overflow: hidden;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .stage-orbit:active { cursor: grabbing; }
+
+    .orbit-glow {
+      position: absolute;
+      width: min(58vw, 380px);
+      height: min(58vw, 380px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 142, 199, 0.25), rgba(126, 200, 255, 0.14) 55%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .lantai-bayangan {
+      position: absolute;
+      bottom: 9%;
+      width: min(74vw, 560px);
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--vignette), rgba(126, 200, 255, 0.14) 55%, transparent 75%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .orbit-ring {
+      position: relative;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .orbit-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--card-w, 178px);
+      height: var(--card-h, 234px);
+      margin-left: calc(var(--card-w, 178px) / -2);
+      margin-top: calc(var(--card-h, 234px) / -2);
+      padding: 8px 8px 28px;
+      border-radius: 18px;
+      background: var(--kartu-bg);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 22px 44px rgba(0, 0, 0, 0.36),
+        inset 0 -10px 18px rgba(56, 35, 29, 0.12);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      cursor: pointer;
+      will-change: transform, opacity, filter;
+    }
+
+    .orbit-img-box {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      border-radius: 12px;
+      background: #261612;
+      overflow: hidden;
+    }
+
+    .orbit-img-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 248, 245, 0.08) 0%, transparent 45%, rgba(28, 16, 13, 0.3) 100%);
+    }
+
+    .orbit-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: var(--filter-foto);
+      display: block;
+      pointer-events: none;
+    }
+
+    .orbit-tag {
+      margin-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--mocha);
+      line-height: 1;
+    }
+
+    /* KONTROL */
+    .bar-kontrol {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 0 12px 10px;
+      z-index: 20;
+    }
+
+    .pemisah {
+      width: 1px;
+      height: 16px;
+      background: var(--garis);
+      margin: 0 2px;
+    }
+
+    .btn-mini {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--garis);
+      background: var(--chip-bg);
+      color: var(--chip-teks);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .btn-mini.on {
+      background: var(--chip-aktif-bg);
+      color: var(--chip-aktif-teks);
+      border-color: var(--chip-aktif-bg);
+      font-weight: 600;
+    }
+
+    /* TICKER */
+    .ticker {
+      flex-shrink: 0;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--ticker-bg);
+      border-top: 1px solid var(--garis);
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .ticker-rel {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: jalanPesan var(--durasi-pesan, 22s) linear infinite;
+    }
+
+    .ticker-pesan { font-size: 0.82rem; color: var(--teks); }
+    .ticker-pesan strong { color: var(--teks-aksen); margin-right: 6px; }
+    .ticker-kosong { font-size: 0.78rem; color: var(--teks); opacity: 0.75; font-style: italic; }
+
+    @keyframes jalanPesan {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-100%, 0, 0); }
+    }
+
+    .footer-note {
+      flex-shrink: 0;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--teks);
+      opacity: 0.7;
+      padding: 5px 10px 8px;
+    }
+
+    /* INTRO */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      background: var(--intro-bg);
+      color: var(--teks);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .intro.hilang { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-sub { font-size: 0.74rem; letter-spacing: 5px; text-transform: uppercase; color: var(--teks-aksen); }
+    .intro-judul { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(2.5rem, 9vw, 4.6rem); font-weight: 500; }
+    .btn-mulai {
+      margin-top: 8px;
+      padding: 12px 38px;
+      border-radius: 999px;
+      border: 1px solid var(--chip-aktif-bg);
+      background: linear-gradient(135deg, #ff99cc, #9ad4ff);
+      color: #1f2942;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* MODAL FOTO */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(15, 8, 7, 0.86);
+    }
+
+    .modal.buka { display: flex; }
+
+    .modal-card {
+      position: relative;
+      max-width: 92vw;
+      max-height: 84dvh;
+      padding: 10px;
+      border-radius: 18px;
+      background: var(--kartu-bg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #ff99cc;
+      background: #1f2942;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+
+    .modal-card img {
+      max-width: 100%;
+      max-height: 78dvh;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* DRAWER CATATAN */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(390px, 100vw);
+      height: 100dvh;
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+      background: var(--drawer-bg);
+      color: var(--teks);
+      border-left: 1px solid var(--garis);
+      transform: translateX(100%);
+      transition: transform 0.32s ease;
+    }
+
+    .drawer.buka { transform: translateX(0); }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .drawer-head h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.8rem; }
+    .btn-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--garis); background: var(--chip-bg); color: var(--chip-teks); cursor: pointer; }
+    .form-catatan { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .form-catatan label { font-size: 0.78rem; color: var(--teks-aksen); font-weight: 600; }
+    .form-catatan input, .form-catatan textarea {
+      width: 100%; border-radius: 12px; border: 1px solid var(--garis);
+      background: rgba(255, 255, 255, 0.55); color: #1f2942; padding: 10px 12px;
+      font-family: inherit; font-size: 0.9rem; outline: none;
+    }
+    body:not(.terang) .form-catatan input, body:not(.terang) .form-catatan textarea {
+      background: rgba(255, 248, 245, 0.08); color: var(--krem);
+    }
+    .form-catatan textarea { min-height: 76px; resize: none; }
+    .error-msg { min-height: 16px; font-size: 0.76rem; color: #d63384; }
+    .btn-simpan { align-self: flex-end; padding: 9px 22px; border-radius: 999px; border: none; background: var(--chip-aktif-bg); color: var(--chip-aktif-teks); font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .list-catatan { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; }
+    .card-catatan { position: relative; padding: 11px 13px; border-radius: 13px; background: rgba(255, 255, 255, 0.45); border: 1px solid var(--garis); }
+    body:not(.terang) .card-catatan { background: rgba(255, 248, 245, 0.07); }
+    .card-catatan strong { display: block; font-size: 0.82rem; color: var(--teks-aksen); margin-bottom: 3px; }
+    .card-catatan p { font-size: 0.85rem; line-height: 1.45; padding-right: 20px; white-space: pre-wrap; }
+    .btn-hapus { position: absolute; top: 9px; right: 9px; border: none; background: transparent; color: var(--teks); opacity: 0.6; cursor: pointer; }
+
+    @media (max-width: 600px) {
+      .brand span { display: none; }
+      .btn-chip { padding: 6px 10px; font-size: 0.72rem; }
+      .pemisah { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob-bayangan blob-1"></div>
+  <div class="blob-bayangan blob-2"></div>
+  <div class="ambient-shadow"></div>
+
+  <div class="intro" id="intro">
+    <div class="intro-sub">2019 — 2026</div>
+    <h1 class="intro-judul">Our Memories</h1>
+    <button class="btn-mulai" onclick="mulai()">Masuk Galeri</button>
+  </div>
+
+  <audio id="musik" loop preload="metadata">
+    <source src="Pamungkas - Kenangan Manis (Lyrics Video).mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="shell">
+    <header class="header">
+      <div class="brand">Our Memories <span>2019–2026</span></div>
+      <div class="aksi">
+        <button class="btn-chip" id="btnPutar" onclick="togglePutar()">❚❚</button>
+        <button class="btn-chip" id="btnMusik" onclick="toggleMusik()">♪ On</button>
+        <button class="btn-chip utama" onclick="bukaCatatan(true)">✎ Catatan</button>
+      </div>
+    </header>
+
+    <div class="chapter-bar">
+      <button class="btn-mini" onclick="gantiChapter(-1)">‹ Bab</button>
+      <span class="chapter-label" id="chapterLabel">Bab 1 / 4</span>
+      <button class="btn-mini" onclick="gantiChapter(1)">Bab ›</button>
+      <button class="btn-mini" onclick="acakFoto()">⇄ Acak</button>
+    </div>
+
+    <main class="stage-orbit" id="stageOrbit">
+      <div class="orbit-glow"></div>
+      <div class="lantai-bayangan"></div>
+      <div class="orbit-ring" id="orbitRing"></div>
+    </main>
+
+    <div class="bar-kontrol">
+      <button class="btn-mini" onclick="ubahArah(-1)">↺ Kiri</button>
+      <button class="btn-mini on" id="btnPelan" onclick="setKecepatan(1.0, this)">Sedang</button>
+      <button class="btn-mini" id="btnSedang" onclick="setKecepatan(2.0, this)">Cepat</button>
+      <button class="btn-mini" onclick="ubahArah(1)">Kanan ↻</button>
+      <span class="pemisah"></span>
+      <button class="btn-mini" id="btnTerang" onclick="setTema('terang')">☀ Terang</button>
+      <button class="btn-mini on" id="btnGelap" onclick="setTema('gelap')">☾ Gelap</button>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-rel" id="tickerRel"></div>
+    </div>
+
+  </div>
+
+  <div class="modal" id="modal" onclick="tutupModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" type="button" onclick="tutupModal()" aria-label="Tutup foto">✕</button>
+      <img id="imgModal" src="" alt="" />
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h2>Catatan</h2>
+      <button class="btn-x" onclick="bukaCatatan(false)">✕</button>
+    </div>
+
+    <form class="form-catatan" onsubmit="simpanCatatan(event)">
+      <label for="nama">Nama (Wajib)</label>
+      <input id="nama" type="text" placeholder="Wajib diisi..." required />
+
+      <label for="pesan">Catatan</label>
+      <textarea id="pesan" placeholder="Tulis kenangan atau pesan..." required></textarea>
+
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn-simpan" type="submit">Simpan &amp; Jalankan</button>
+    </form>
+
+    <div class="list-catatan" id="listCatatan"></div>
+  </aside>
+
+  <script>
+    const fotoAsli = [
+      "photo/1.jpg", "photo/2.jpg", "photo/3.jpg", "photo/4.jpg", "photo/5.jpg",
+      "photo/6.jpg", "photo/7.jpg", "photo/8.jpg", "photo/9.jpg", "photo/10.jpg",
+      "photo/11.jpg", "photo/12.jpg", "photo/13.jpg", "photo/14.jpg", "photo/15.jpg",
+      "photo/16.jpg", "photo/17.jpg", "photo/18.jpg", "photo/19.jpg", "photo/20.jpg"
+    ];
+
+    let koleksi = [...fotoAsli];
+    const UKURAN_BAB = 5;
+    let chapter = 0;
+
+    const stageOrbit = document.getElementById("stageOrbit");
+    const orbitRing = document.getElementById("orbitRing");
+    const chapterLabel = document.getElementById("chapterLabel");
+    let kartuEls = [];
+    let sudutKartu = [];
+    let radiusAktif = 280;
+    let rotY = 0;
+
+    function totalChapter() {
+      return Math.max(1, Math.ceil(koleksi.length / UKURAN_BAB));
+    }
+
+    function ambilFotoBab() {
+      const start = chapter * UKURAN_BAB;
+      return koleksi.slice(start, start + UKURAN_BAB);
+    }
+
+    function susunOrbit() {
+      const batch = ambilFotoBab();
+      chapterLabel.textContent = `Bab ${chapter + 1} / ${totalChapter()}`;
+
+      const w = window.innerWidth;
+      const isMobile = w < 640;
+      const cardW = isMobile ? 150 : 250;
+      const cardH = Math.round(cardW * 1.30);
+
+      orbitRing.style.setProperty("--card-w", `${cardW}px`);
+      orbitRing.style.setProperty("--card-h", `${cardH}px`);
+
+      const n = Math.max(batch.length, 3);
+      const sudut = 360 / n;
+      radiusAktif = isMobile ? 185 : 275;
+      sudutKartu = batch.map((_, i) => i * sudut);
+
+      orbitRing.innerHTML = batch.map((src, i) => {
+        const nomorAsli = fotoAsli.indexOf(src) + 1;
+        return `
+          <div class="orbit-card" data-src="${src}">
+            <div class="orbit-img-box">
+              <img src="${src}" alt="" decoding="async" onerror="this.style.opacity='0.15'" />
+            </div>
+            <div class="orbit-tag">
+              <span>#${String(nomorAsli || i + 1).padStart(2, "0")}</span>
+              <span>Bab ${chapter + 1}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      kartuEls = Array.from(orbitRing.querySelectorAll(".orbit-card"));
+      kartuEls.forEach((el) => {
+        el.onclick = () => bukaModal(el.dataset.src);
+      });
+      terapkanEfekSpotlight();
+    }
+
+    function terapkanEfekSpotlight() {
+      kartuEls.forEach((el, i) => {
+        const y = sudutKartu[i];
+        const rad = ((y + rotY) * Math.PI) / 180;
+        const depth = (Math.cos(rad) + 1) / 2; // 1 = paling depan, 0 = paling belakang
+
+        const opacity = 0.14 + depth * 0.86;
+        const blur = (1 - depth) * 4.5;
+        const scale = 0.82 + depth * 0.22;
+
+        el.style.transform = `rotateY(${y}deg) translateZ(${radiusAktif}px) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.filter = blur > 0.2 ? `blur(${blur.toFixed(2)}px)` : "none";
+        el.style.zIndex = Math.round(depth * 20);
+      });
+    }
+
+    function gantiChapter(arahBab) {
+      const total = totalChapter();
+      chapter = (chapter + arahBab + total) % total;
+      rotY = 0;
+      susunOrbit();
+    }
+
+    function acakFoto() {
+      for (let i = koleksi.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [koleksi[i], koleksi[j]] = [koleksi[j], koleksi[i]];
+      }
+      chapter = 0;
+      rotY = 0;
+      susunOrbit();
+    }
+
+    susunOrbit();
+    window.addEventListener("resize", susunOrbit);
+
+    // Tema Terang (Pink & Biru) / Gelap
+    const TEMA_KEY = "tema_memori_2019_2026";
+    function setTema(mode) {
+      const isTerang = mode === "terang";
+      document.body.classList.toggle("terang", isTerang);
+      document.getElementById("btnTerang").classList.toggle("on", isTerang);
+      document.getElementById("btnGelap").classList.toggle("on", !isTerang);
+      try { localStorage.setItem(TEMA_KEY, mode); } catch {}
+    }
+    setTema((() => { try { return localStorage.getItem(TEMA_KEY) || "gelap"; } catch { return "gelap"; } })());
+
+    // Putar otomatis + drag
+    let kecepatan = 1.0;
+    let arah = 1;
+    let berputar = true;
+    let dragging = false;
+    let startX = 0;
+    let moved = false;
+
+    function putarTerus() {
+      if (berputar && !dragging) rotY += kecepatan * arah;
+      orbitRing.style.transform = `translateZ(-160px) rotateX(-5deg) rotateY(${rotY}deg)`;
+      terapkanEfekSpotlight();
+      requestAnimationFrame(putarTerus);
+    }
+    requestAnimationFrame(putarTerus);
+
+    stageOrbit.addEventListener("pointerdown", (e) => { dragging = true; moved = false; startX = e.clientX; });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) moved = true;
+      rotY += dx * 0.35;
+      startX = e.clientX;
+    });
+    window.addEventListener("pointerup", () => { dragging = false; });
+
+    function bukaModal(src) {
+      if (moved) return;
+      document.getElementById("imgModal").src = src;
+      document.getElementById("modal").classList.add("buka");
+    }
+    function tutupModal() { document.getElementById("modal").classList.remove("buka"); }
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") tutupModal(); });
+
+    // Musik
+    const intro = document.getElementById("intro");
+    const musik = document.getElementById("musik");
+    const btnMusik = document.getElementById("btnMusik");
+    const btnPutar = document.getElementById("btnPutar");
+    let musikAktif = false;
+
+    function mulai() {
+      intro.classList.add("hilang");
+      musik.play().then(() => { musikAktif = true; btnMusik.textContent = "♪ On"; })
+        .catch(() => { musikAktif = false; btnMusik.textContent = "♪ Off"; });
+    }
+    function togglePutar() { berputar = !berputar; btnPutar.textContent = berputar ? "❚❚" : "▶"; }
+    function ubahArah(a) { arah = a; berputar = true; btnPutar.textContent = "❚❚"; }
+    function setKecepatan(val, el) {
+      kecepatan = val;
+      document.getElementById("btnPelan").classList.toggle("on", val === 0.2);
+      document.getElementById("btnSedang").classList.toggle("on", val === 0.45);
+      if (el) el.classList.add("on");
+    }
+    function toggleMusik() {
+      if (musikAktif) { musik.pause(); musikAktif = false; btnMusik.textContent = "♪ Off"; }
+      else { musik.play().catch(() => {}); musikAktif = true; btnMusik.textContent = "♪ On"; }
+    }
+
+    // Catatan
+    const drawer = document.getElementById("drawer");
+    const namaInput = document.getElementById("nama");
+    const pesanInput = document.getElementById("pesan");
+    const errorMsg = document.getElementById("errorMsg");
+    const listCatatan = document.getElementById("listCatatan");
+    const tickerRel = document.getElementById("tickerRel");
+    const KEY = "memori_orbit_2019_2026";
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function bukaCatatan(buka) {
+      drawer.classList.toggle("buka", buka);
+      errorMsg.textContent = "";
+      if (buka) setTimeout(() => namaInput.focus(), 160);
+    }
+    function ambilData() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } }
+
+    function renderTicker(data) {
+      if (!data.length) {
+        tickerRel.style.setProperty("--durasi-pesan", "18s");
+        tickerRel.innerHTML = `<span class="ticker-kosong">Belum ada catatan — klik "✎ Catatan" &amp; isi nama agar mulai berjalan.</span>`;
+        return;
+      }
+      const blok = data.map((d) => `<span class="ticker-pesan"><strong>${esc(d.nama)}:</strong>${esc(d.pesan)}</span>`).join('<span style="opacity:.45">♡</span>');
+      tickerRel.innerHTML = `${blok}<span style="opacity:.45">♡</span>${blok}`;
+      const total = data.reduce((a, b) => a + b.nama.length + b.pesan.length, 0);
+      tickerRel.style.setProperty("--durasi-pesan", `${Math.max(18, Math.min(65, total * 0.35))}s`);
+    }
+
+    function renderCatatan() {
+      const data = ambilData();
+      listCatatan.innerHTML = data.map((d, i) => `
+        <div class="card-catatan">
+          <button class="btn-hapus" onclick="hapusCatatan(${i})">✕</button>
+          <strong>${esc(d.nama)}</strong>
+          <p>${esc(d.pesan)}</p>
+        </div>
+      `).join("");
+      renderTicker(data);
+    }
+
+    function simpanCatatan(e) {
+      e.preventDefault();
+      const nama = namaInput.value.trim();
+      const pesan = pesanInput.value.trim();
+      if (!nama) { errorMsg.textContent = "Nama wajib diisi."; namaInput.focus(); return; }
+      if (!pesan) { errorMsg.textContent = "Catatan wajib diisi."; pesanInput.focus(); return; }
+      errorMsg.textContent = "";
+      const data = ambilData();
+      data.unshift({ nama, pesan });
+      localStorage.setItem(KEY, JSON.stringify(data));
+      namaInput.value = "";
+      pesanInput.value = "";
+      renderCatatan();
+    }
+
+    function hapusCatatan(i) {
+      const data = ambilData();
+      data.splice(i, 1);
+      localStorage.setItem(KEY, JSON.stringify(data));
+      renderCatatan();
+    }
+
+    renderCatatan();
+  </script>
+</body>
+</html>
