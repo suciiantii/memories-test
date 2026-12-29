@@ -35,8 +35,8 @@
         radial-gradient(circle at 15% 15%, rgba(255, 143, 198, 0.38), transparent 46%),
         radial-gradient(circle at 85% 82%, rgba(145, 206, 255, 0.4), transparent 50%),
         linear-gradient(155deg, #fff0f7 0%, #eef5ff 52%, #ffe6f2 100%);
-      --surface: rgba(255, 255, 255, 0.66);
-      --surface-strong: rgba(255, 255, 255, 0.84);
+      --surface: rgba(255, 255, 255, 0.68);
+      --surface-strong: rgba(255, 255, 255, 0.86);
       --garis: rgba(190, 120, 165, 0.26);
       --teks: #261d2e;
       --teks-muted: rgba(38, 29, 46, 0.68);
@@ -75,16 +75,16 @@
 
     .header {
       flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 12px 18px; z-index: 30;
+      gap: 10px; padding: 10px 14px; z-index: 30;
     }
-    .brand { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.3rem, 4.2vw, 1.85rem); font-weight: 600; white-space: nowrap; }
-    .brand span { font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; font-size: 0.68rem; font-weight: 600; color: var(--aksen); margin-left: 8px; padding: 3px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--garis); }
+    .brand { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.2rem, 4vw, 1.8rem); font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+    .brand span { font-family: 'Plus Jakarta Sans', sans-serif; font-style: normal; font-size: 0.64rem; font-weight: 600; color: var(--aksen); margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--garis); }
     .aksi { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 
     .btn-chip {
-      padding: 7px 13px; border-radius: 999px; border: 1px solid var(--garis);
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--garis);
       background: var(--surface-strong); backdrop-filter: blur(12px);
-      color: var(--teks); font-size: 0.74rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      color: var(--teks); font-size: 0.72rem; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0;
       transition: transform 0.18s ease, border-color 0.2s ease;
     }
     .btn-chip:hover { transform: translateY(-1px); border-color: var(--aksen); }
@@ -93,8 +93,22 @@
       color: var(--aksen-teks); border-color: transparent;
     }
 
-    .info-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px 2px; z-index: 20; }
-    .pill-info { padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; color: var(--aksen); background: var(--surface); border: 1px solid var(--garis); backdrop-filter: blur(10px); }
+    @media (max-width: 640px) {
+      .header { flex-direction: column; align-items: stretch; gap: 7px; padding: 9px 12px 6px; }
+      .brand { display: flex; align-items: center; justify-content: space-between; }
+      .aksi {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .aksi::-webkit-scrollbar { display: none; }
+      .btn-chip { padding: 6px 10px; font-size: 0.7rem; }
+    }
+
+    .info-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 2px 12px 4px; z-index: 20; }
+    .pill-info { padding: 4px 12px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; color: var(--aksen); background: var(--surface); border: 1px solid var(--garis); backdrop-filter: blur(10px); }
 
     .stage-orbit { position: relative; flex: 1; min-height: 0; width: 100%; display: grid; place-items: center; perspective: 1500px; overflow: hidden; touch-action: pan-y; cursor: grab; }
     .stage-orbit:active { cursor: grabbing; }
@@ -105,30 +119,30 @@
       position: absolute; top: 50%; left: 50%;
       width: var(--card-w, 168px); height: var(--card-h, 214px);
       margin-left: calc(var(--card-w, 168px) / -2); margin-top: calc(var(--card-h, 168px) / -2);
-      padding: 8px 8px 26px; border-radius: 20px; background: var(--kartu-bg);
-      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      padding: 7px 7px 22px; border-radius: 18px; background: var(--kartu-bg);
+      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
       display: flex; flex-direction: column; user-select: none; cursor: pointer; will-change: transform, opacity, filter;
-      transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease;
+      transition: width 0.22s ease, height 0.22s ease, margin 0.22s ease;
     }
     .orbit-img-box {
-      position: relative; width: 100%; flex: 1; min-height: 0; border-radius: 14px;
-      background: radial-gradient(circle at center, rgba(255, 224, 240, 0.45), rgba(38, 22, 32, 0.88));
+      position: relative; width: 100%; flex: 1; min-height: 0; border-radius: 12px;
+      background: radial-gradient(circle at center, rgba(255, 224, 240, 0.4), rgba(38, 22, 32, 0.88));
       overflow: hidden; display: flex; align-items: center; justify-content: center;
     }
     .orbit-img-box img { width: 100%; height: 100%; object-fit: contain; filter: var(--filter-foto); display: block; pointer-events: none; }
-    .orbit-tag { margin-top: 7px; display: flex; justify-content: space-between; align-items: center; padding: 0 4px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.9rem; color: #36202b; line-height: 1; font-weight: 600; }
+    .orbit-tag { margin-top: 6px; display: flex; justify-content: space-between; align-items: center; padding: 0 4px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.88rem; color: #36202b; line-height: 1; font-weight: 600; }
 
-    .bar-kontrol { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 0 12px 10px; z-index: 20; }
-    .btn-mini { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--garis); background: var(--surface-strong); backdrop-filter: blur(10px); color: var(--teks); font-size: 0.72rem; font-weight: 500; cursor: pointer; }
+    .bar-kontrol { flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 4px 10px 8px; z-index: 20; }
+    .btn-mini { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--garis); background: var(--surface-strong); backdrop-filter: blur(10px); color: var(--teks); font-size: 0.7rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
     .btn-mini.on { background: var(--aksen); color: var(--aksen-teks); border-color: var(--aksen); font-weight: 700; }
 
-    .ticker { flex-shrink: 0; height: 40px; display: flex; align-items: center; overflow: hidden; background: var(--surface-strong); backdrop-filter: blur(12px); border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); }
+    .ticker { flex-shrink: 0; height: 36px; display: flex; align-items: center; overflow: hidden; background: var(--surface-strong); backdrop-filter: blur(12px); border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); }
     .ticker-rel { display: flex; align-items: center; gap: 28px; white-space: nowrap; padding-left: 100%; animation: jalanPesan var(--durasi-pesan, 22s) linear infinite; }
-    .ticker-pesan { font-size: 0.82rem; }
+    .ticker-pesan { font-size: 0.8rem; }
     .ticker-pesan strong { color: var(--aksen); margin-right: 6px; }
-    .ticker-kosong { font-size: 0.78rem; color: var(--teks-muted); font-style: italic; }
+    .ticker-kosong { font-size: 0.76rem; color: var(--teks-muted); font-style: italic; }
     @keyframes jalanPesan { from { transform: translate3d(0,0,0); } to { transform: translate3d(-100%,0,0); } }
-    .footer-note { flex-shrink: 0; text-align: center; font-size: 0.68rem; color: var(--teks-muted); padding: 6px 10px 8px; }
+    .footer-note { flex-shrink: 0; text-align: center; font-size: 0.66rem; color: var(--teks-muted); padding: 5px 10px 7px; }
 
     /* INTRO */
     .intro {
@@ -155,239 +169,127 @@
     .page-overlay {
       position: fixed; inset: 0; z-index: 165; display: none; flex-direction: column;
       background: var(--bg-utama); color: var(--teks); overflow-y: auto;
-      padding: 22px clamp(16px, 4vw, 40px) 48px; gap: 20px;
+      padding: 18px clamp(14px, 4vw, 40px) 44px; gap: 16px;
     }
     .page-overlay.buka { display: flex; }
-    .page-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 960px; width: 100%; margin: 0 auto; }
-    .page-top h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(2.1rem, 5vw, 2.8rem); font-weight: 600; letter-spacing: 0.3px; }
+    .page-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; max-width: 960px; width: 100%; margin: 0 auto; }
+    .page-top h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(1.8rem, 5vw, 2.7rem); font-weight: 600; }
 
     /* PILIH 3 PROFIL */
-    .pick-3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 960px; width: 100%; margin: 8px auto 0; }
+    .pick-3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; max-width: 960px; width: 100%; margin: 6px auto 0; }
     .pick-card {
-      padding: 20px; border-radius: 24px; border: 1px solid var(--garis);
+      padding: 18px; border-radius: 22px; border: 1px solid var(--garis);
       background: var(--surface); backdrop-filter: blur(16px);
-      display: flex; align-items: center; gap: 16px; cursor: pointer; text-align: left; color: var(--teks);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex; align-items: center; gap: 14px; cursor: pointer; text-align: left; color: var(--teks);
     }
-    .pick-card:hover { transform: translateY(-4px); border-color: var(--aksen); }
-    .pick-thumb { width: 72px; height: 72px; border-radius: 20px; object-fit: cover; flex-shrink: 0; border: 2px solid var(--garis); background: #261620; transform: rotate(-3deg); }
+    .pick-thumb { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; flex-shrink: 0; border: 2px solid var(--garis); background: #261620; transform: rotate(-3deg); }
 
     /* PROFIL 6 FASE SCROLL */
     .fase-nav {
       max-width: 760px; width: 100%; margin: 0 auto;
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 14px 16px; border-radius: 22px;
-      border: 1px solid var(--garis); background: var(--surface); backdrop-filter: blur(14px);
+      padding: 12px 14px; border-radius: 20px; border: 1px solid var(--garis); background: var(--surface);
     }
-    .fase-avatar {
-      width: 58px; height: 58px; border-radius: 16px; object-fit: cover;
-      border: 2px solid var(--aksen); transform: rotate(-3deg); flex-shrink: 0; background: #261620;
-    }
+    .fase-avatar { width: 54px; height: 54px; border-radius: 15px; object-fit: cover; border: 2px solid var(--aksen); transform: rotate(-3deg); flex-shrink: 0; background: #261620; }
     .fase-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-    .fase-chip {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--garis);
-      background: var(--surface-strong); color: var(--teks); font-size: 0.74rem; font-weight: 600; cursor: pointer;
-    }
-    .fase-chip:hover { border-color: var(--aksen); color: var(--aksen); }
+    .fase-chip { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--garis); background: var(--surface-strong); color: var(--teks); font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .story-scroll { max-width: 680px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+    .fase-section { scroll-margin-top: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 20px 16px 24px; border-radius: 24px; border: 1px solid var(--garis); background: var(--surface); }
+    .fase-badge { padding: 4px 12px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; background: linear-gradient(135deg, var(--aksen), var(--aksen-2)); color: var(--aksen-teks); }
+    .fase-photo-wrap { width: min(340px, 82vw); aspect-ratio: 4 / 5; padding: 9px 9px 22px; border-radius: 20px; background: var(--kartu-bg); border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .fase-photo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block; background: #261620; }
+    .fase-section h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.85rem; }
+    .fase-sub { font-size: 0.8rem; color: var(--aksen); font-weight: 600; }
+    .fase-cerita { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.15rem; line-height: 1.5; color: var(--teks-muted); max-width: 520px; white-space: pre-wrap; }
 
-    .story-scroll {
-      max-width: 680px; width: 100%; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 34px;
-    }
-    .fase-section {
-      scroll-margin-top: 16px;
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
-      padding: 22px 18px 26px; border-radius: 26px;
-      border: 1px solid var(--garis); background: var(--surface); backdrop-filter: blur(16px);
-    }
-    .fase-badge {
-      padding: 4px 12px; border-radius: 999px; font-size: 0.68rem; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1.5px;
-      background: linear-gradient(135deg, var(--aksen), var(--aksen-2)); color: var(--aksen-teks);
-    }
-    .fase-photo-wrap {
-      width: min(360px, 82vw); aspect-ratio: 4 / 5; padding: 10px 10px 24px;
-      border-radius: 22px; background: var(--kartu-bg);
-      border: 1px solid rgba(255,255,255,0.9); box-shadow: 0 22px 46px rgba(0,0,0,0.28);
-      transition: transform 0.28s ease;
-    }
-    .fase-section:nth-child(odd) .fase-photo-wrap { transform: rotate(-2.5deg); }
-    .fase-section:nth-child(even) .fase-photo-wrap { transform: rotate(2.5deg); }
-    .fase-photo-wrap:hover { transform: rotate(0deg) scale(1.02); }
-    .fase-photo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; background: #261620; }
-    .fase-section h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2rem; font-weight: 600; }
-    .fase-sub { font-size: 0.82rem; color: var(--aksen); font-weight: 600; }
-    .fase-cerita { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.22rem; line-height: 1.55; color: var(--teks-muted); max-width: 520px; white-space: pre-wrap; }
+    /* ADMIN */
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; max-width: 960px; width: 100%; margin: 0 auto; }
+    .stat-box { padding: 14px; border-radius: 18px; border: 1px solid var(--garis); background: var(--surface); }
+    .stat-box small { display: block; font-size: 0.66rem; color: var(--aksen); text-transform: uppercase; font-weight: 700; }
+    .stat-box strong { font-size: 1.4rem; }
 
-    /* ADMIN UPLOAD, STATS & 2 AKSI SEJAJAR */
-    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; max-width: 960px; width: 100%; margin: 0 auto; }
-    .stat-box { padding: 16px; border-radius: 20px; border: 1px solid var(--garis); background: var(--surface); backdrop-filter: blur(14px); }
-    .stat-box small { display: block; font-size: 0.68rem; color: var(--aksen); text-transform: uppercase; font-weight: 700; }
-    .stat-box strong { font-size: 1.6rem; }
-
-    .admin-actions-row {
-      max-width: 960px; width: 100%; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .upload-zone {
-      width: 100%; min-height: 112px; padding: 20px; border-radius: 24px;
-      border: 1.5px dashed var(--aksen); background: var(--surface); backdrop-filter: blur(14px);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      text-align: center; cursor: pointer; transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
-      color: var(--teks);
-    }
-    .upload-zone:hover { transform: translateY(-2px); background: rgba(255, 153, 204, 0.12); }
-    .upload-zone.note-zone {
-      border-style: solid; border-color: var(--garis);
-      background: linear-gradient(135deg, rgba(255, 153, 204, 0.12), rgba(201, 182, 255, 0.12));
-    }
-    .upload-zone.note-zone:hover, .upload-zone.note-zone.aktif {
-      border-color: var(--aksen-2);
-      box-shadow: 0 12px 28px rgba(162, 138, 255, 0.18);
-    }
+    .admin-actions-row { max-width: 960px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .upload-zone { width: 100%; min-height: 98px; padding: 18px; border-radius: 22px; border: 1.5px dashed var(--aksen); background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; cursor: pointer; color: var(--teks); }
+    .upload-zone.note-zone { border-style: solid; border-color: var(--garis); background: linear-gradient(135deg, rgba(255, 153, 204, 0.12), rgba(201, 182, 255, 0.12)); }
     .upload-zone input { display: none; }
-    .upload-zone strong { font-size: 0.96rem; color: var(--aksen); }
-    .upload-zone small { font-size: 0.78rem; color: var(--teks-muted); }
+    .upload-zone strong { font-size: 0.92rem; color: var(--aksen); }
+    .upload-zone small { font-size: 0.75rem; color: var(--teks-muted); }
 
-    .admin-catatan-box {
-      max-width: 960px; width: 100%; margin: 0 auto; padding: 18px; border-radius: 24px;
-      border: 1px solid var(--garis); background: var(--surface); backdrop-filter: blur(16px);
-      display: none; flex-direction: column; gap: 12px;
-    }
+    .admin-catatan-box { max-width: 960px; width: 100%; margin: 0 auto; padding: 16px; border-radius: 22px; border: 1px solid var(--garis); background: var(--surface); display: none; flex-direction: column; gap: 10px; }
     .admin-catatan-box.buka { display: flex; }
-    .admin-note-item {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-      padding: 12px 14px; border-radius: 16px; border: 1px solid var(--garis); background: rgba(255,255,255,0.06);
-    }
-    body.terang .admin-note-item { background: rgba(255,255,255,0.65); }
-    .admin-note-item.hidden-note { opacity: 0.55; border-style: dashed; }
-    .note-badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.64rem;
-      font-weight: 700; margin-left: 6px; vertical-align: middle;
-    }
+    .admin-note-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; padding: 12px; border-radius: 14px; border: 1px solid var(--garis); background: var(--surface-strong); }
+    .admin-note-item.hidden-note { opacity: 0.58; border-style: dashed; }
+    .note-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.62rem; font-weight: 700; margin-left: 6px; }
     .note-badge.on { background: rgba(120, 230, 170, 0.2); color: #8ff0b8; }
     .note-badge.off { background: rgba(255, 120, 160, 0.2); color: #ff8fb1; }
     body.terang .note-badge.on { background: rgba(40, 180, 100, 0.16); color: #167a44; }
     body.terang .note-badge.off { background: rgba(220, 60, 100, 0.15); color: #a8224b; }
 
-    .foto-list-admin { max-width: 960px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
-    .foto-tile { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--garis); background: var(--surface); aspect-ratio: 1 / 1; cursor: pointer; transition: transform 0.18s ease, border-color 0.18s ease; }
-    .foto-tile:hover { transform: translateY(-3px); border-color: var(--aksen); }
+    .foto-list-admin { max-width: 960px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+    .foto-tile { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--garis); background: var(--surface); aspect-ratio: 1 / 1; cursor: pointer; }
     .foto-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .foto-tile .btn-del-tile { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(20,10,16,0.75); color: #fff; font-size: 0.78rem; cursor: pointer; display: grid; place-items: center; }
-    .foto-tile-stats {
-      position: absolute; left: 8px; right: 8px; bottom: 8px;
-      display: flex; justify-content: space-between; gap: 6px;
-      padding: 5px 8px; border-radius: 12px;
-      background: rgba(18, 10, 16, 0.78); backdrop-filter: blur(8px);
-      color: #fff6fb; font-size: 0.7rem; font-weight: 700;
-    }
+    .foto-tile .btn-del-tile { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); background: rgba(20,10,16,0.75); color: #fff; font-size: 0.75rem; cursor: pointer; display: grid; place-items: center; }
+    .foto-tile-stats { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; justify-content: space-between; padding: 4px 7px; border-radius: 10px; background: rgba(18, 10, 16, 0.78); color: #fff6fb; font-size: 0.68rem; font-weight: 700; }
 
-    .edit-box { max-width: 760px; width: 100%; margin: 0 auto; padding: 18px; border-radius: 24px; border: 1px solid var(--garis); background: var(--surface); backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 12px; }
-    .edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    .edit-box label { display: block; font-size: 0.74rem; color: var(--aksen); font-weight: 600; margin-bottom: 4px; }
-    .edit-box input[type="text"], .edit-box textarea, .edit-box select {
-      width: 100%; border-radius: 12px; border: 1px solid var(--garis);
-      background: rgba(255,255,255,0.08); color: var(--teks); padding: 9px 12px; font-family: inherit; outline: none;
-    }
-    .edit-box select option { background: #24151e; color: #fff6fb; }
-    body.terang .edit-box input[type="text"], body.terang .edit-box textarea, body.terang .edit-box select { background: rgba(255,255,255,0.85); color: #261d2e; }
-    body.terang .edit-box select option { background: #fff; color: #261d2e; }
-    .edit-box input[type="file"] { font-size: 0.74rem; color: var(--teks-muted); margin-top: 4px; }
+    .edit-box { max-width: 760px; width: 100%; margin: 0 auto; padding: 16px; border-radius: 22px; border: 1px solid var(--garis); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+    .edit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .edit-box label { display: block; font-size: 0.72rem; color: var(--aksen); font-weight: 600; margin-bottom: 4px; }
+    .edit-box input[type="text"], .edit-box textarea, .edit-box select { width: 100%; border-radius: 12px; border: 1px solid var(--garis); background: var(--surface-strong); color: var(--teks); padding: 9px 12px; font-family: inherit; outline: none; }
     .edit-box textarea { min-height: 70px; resize: vertical; }
 
     /* MODAL & DRAWER */
-    .modal { position: fixed; inset: 0; z-index: 210; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(12, 6, 12, 0.84); backdrop-filter: blur(6px); }
+    .modal { position: fixed; inset: 0; z-index: 210; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(12, 6, 12, 0.84); backdrop-filter: blur(6px); }
     .modal.buka { display: flex; }
 
     .modal-card {
-      position: relative; max-width: min(880px, 94vw); max-height: 88dvh;
-      padding: 14px; border-radius: 26px; background: var(--drawer-bg);
-      border: 1px solid var(--garis);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 42px rgba(255, 138, 192, 0.28), 0 0 70px rgba(162, 138, 255, 0.2);
-      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr);
-      gap: 16px; align-items: stretch; transform: rotate(-1.6deg);
-      transition: transform 0.25s ease;
+      position: relative; max-width: min(880px, 95vw); max-height: 88dvh;
+      padding: 14px; border-radius: 24px; background: var(--drawer-bg); border: 1px solid var(--garis);
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr); gap: 14px;
     }
-    @media (max-width: 720px) {
-      .modal-card { grid-template-columns: 1fr; max-height: 90dvh; overflow-y: auto; transform: rotate(0deg); }
-    }
-    .modal-photo-frame {
-      padding: 10px 10px 22px; border-radius: 20px; background: var(--kartu-bg);
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.26);
-    }
-    .modal-photo-frame img { max-width: 100%; max-height: 62dvh; object-fit: contain; border-radius: 12px; display: block; }
-
+    @media (max-width: 720px) { .modal-card { grid-template-columns: 1fr; max-height: 90dvh; overflow-y: auto; } }
+    .modal-photo-frame { padding: 10px 10px 20px; border-radius: 18px; background: var(--kartu-bg); display: flex; align-items: center; justify-content: center; }
+    .modal-photo-frame img { max-width: 100%; max-height: 58dvh; object-fit: contain; border-radius: 12px; display: block; }
     .modal-social { display: flex; flex-direction: column; gap: 10px; min-height: 0; color: var(--teks); }
-    .modal-social-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .modal-admin-summary {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 12px; border-radius: 14px; border: 1px solid var(--garis);
-      background: rgba(255, 153, 204, 0.12); font-size: 0.76rem; font-weight: 600;
-    }
+    .modal-social-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-admin-summary { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--garis); background: rgba(255, 153, 204, 0.12); font-size: 0.74rem; font-weight: 600; }
     .modal-admin-summary.show { display: flex; }
-    .btn-like {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
-      border-radius: 999px; border: 1px solid var(--garis); background: var(--surface);
-      color: var(--teks); font-size: 0.82rem; font-weight: 700; cursor: pointer;
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn-like:hover { transform: scale(1.04); border-color: var(--aksen); }
-    .btn-like.liked {
-      background: linear-gradient(135deg, var(--aksen), var(--aksen-2));
-      color: var(--aksen-teks); border-color: transparent;
-    }
-    .modal-comments {
-      flex: 1; min-height: 110px; max-height: 260px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 8px; padding-right: 4px;
-    }
-    .comment-item {
-      position: relative; padding: 9px 11px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--garis); font-size: 0.8rem;
-    }
+    .btn-like { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--garis); background: var(--surface); color: var(--teks); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .btn-like.liked { background: linear-gradient(135deg, var(--aksen), var(--aksen-2)); color: var(--aksen-teks); border-color: transparent; }
+    .modal-comments { flex: 1; min-height: 100px; max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .comment-item { position: relative; padding: 9px 11px; border-radius: 12px; background: var(--surface); border: 1px solid var(--garis); font-size: 0.8rem; }
     .comment-item strong { color: var(--aksen); font-size: 0.76rem; }
-    .comment-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .comment-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
     .comment-time { font-size: 0.66rem; color: var(--teks-muted); }
     .comment-item p { line-height: 1.4; white-space: pre-wrap; padding-right: 18px; }
-    .comment-del {
-      position: absolute; top: 6px; right: 7px; border: none; background: transparent;
-      color: var(--teks-muted); cursor: pointer; font-size: 0.75rem;
-    }
+    .comment-del { position: absolute; top: 6px; right: 7px; border: none; background: transparent; color: var(--teks-muted); cursor: pointer; }
     .comment-form { display: flex; flex-direction: column; gap: 6px; }
-    .comment-form input, .comment-form textarea {
-      width: 100%; border-radius: 11px; border: 1px solid var(--garis);
-      background: rgba(255,255,255,0.08); color: var(--teks); padding: 8px 10px;
-      font-family: inherit; font-size: 0.8rem; outline: none;
-    }
-    body.terang .comment-form input, body.terang .comment-form textarea { background: rgba(255,255,255,0.85); color: #261d2e; }
-    .comment-form textarea { min-height: 50px; resize: none; }
+    .comment-form input, .comment-form textarea { width: 100%; border-radius: 11px; border: 1px solid var(--garis); background: var(--surface-strong); color: var(--teks); padding: 8px 10px; font-family: inherit; font-size: 0.8rem; outline: none; }
+    .comment-form textarea { min-height: 48px; resize: none; }
 
-    .modal-close { position: absolute; top: -14px; right: -14px; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--aksen); background: #1e121c; color: #fff; font-size: 0.95rem; font-weight: 700; cursor: pointer; display: grid; place-items: center; z-index: 6; }
-    .box-panel { width: min(360px, 92vw); padding: 24px; border-radius: 24px; background: var(--drawer-bg); color: var(--teks); border: 1px solid var(--garis); display: flex; flex-direction: column; gap: 10px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 0 36px rgba(255, 138, 192, 0.22); }
-    .box-panel h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.9rem; }
-    .box-panel label { font-size: 0.76rem; color: var(--aksen); font-weight: 600; }
-    .box-panel input { width: 100%; border-radius: 12px; border: 1px solid var(--garis); background: rgba(255,255,255,0.1); color: var(--teks); padding: 10px 12px; font-family: inherit; outline: none; }
-    body.terang .box-panel input { background: rgba(255,255,255,0.85); color: #261d2e; }
+    .modal-close { position: absolute; top: -12px; right: -12px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--aksen); background: #1e121c; color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: grid; place-items: center; z-index: 6; }
+    .box-panel { width: min(360px, 92vw); padding: 22px; border-radius: 22px; background: var(--drawer-bg); color: var(--teks); border: 1px solid var(--garis); display: flex; flex-direction: column; gap: 10px; position: relative; }
+    .box-panel h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.85rem; }
+    .box-panel label { font-size: 0.74rem; color: var(--aksen); font-weight: 600; }
+    .box-panel input { width: 100%; border-radius: 12px; border: 1px solid var(--garis); background: var(--surface-strong); color: var(--teks); padding: 10px 12px; font-family: inherit; outline: none; }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 42px; }
+    .pass-eye { position: absolute; right: 10px; border: none; background: transparent; color: var(--teks-muted); cursor: pointer; font-size: 1rem; padding: 4px; }
     .error-msg { min-height: 16px; font-size: 0.76rem; color: #ff69b4; }
-    .btn-simpan { align-self: flex-end; padding: 10px 24px; border-radius: 999px; border: none; background: linear-gradient(135deg, var(--aksen), var(--aksen-2)); color: var(--aksen-teks); font-weight: 700; font-size: 0.84rem; cursor: pointer; }
+    .btn-simpan { align-self: flex-end; padding: 10px 22px; border-radius: 999px; border: none; background: linear-gradient(135deg, var(--aksen), var(--aksen-2)); color: var(--aksen-teks); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+    .btn-batal { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--garis); background: var(--surface); color: var(--teks); font-weight: 600; font-size: 0.8rem; cursor: pointer; }
 
-    .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
-    .btn-batal { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--garis); background: var(--surface); color: var(--teks); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
-
-    .drawer { position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100dvh; z-index: 150; display: flex; flex-direction: column; padding: 22px 18px calc(20px + env(safe-area-inset-bottom)); background: var(--drawer-bg); backdrop-filter: blur(18px); color: var(--teks); border-left: 1px solid var(--garis); transform: translateX(100%); transition: transform 0.32s ease; gap: 10px; }
+    .drawer { position: fixed; top: 0; right: 0; width: min(400px, 100vw); height: 100dvh; z-index: 150; display: flex; flex-direction: column; padding: 20px 16px calc(18px + env(safe-area-inset-bottom)); background: var(--drawer-bg); backdrop-filter: blur(18px); color: var(--teks); border-left: 1px solid var(--garis); transform: translateX(100%); transition: transform 0.32s ease; gap: 10px; }
     .drawer.buka { transform: translateX(0); }
     .drawer-head { display: flex; justify-content: space-between; align-items: center; }
-    .drawer-head h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.9rem; }
+    .drawer-head h2 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.85rem; }
     .btn-x { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--garis); background: var(--surface); color: var(--teks); cursor: pointer; }
     .form-catatan { display: flex; flex-direction: column; gap: 8px; }
-    .form-catatan label { font-size: 0.76rem; color: var(--aksen); font-weight: 600; }
-    .form-catatan input, .form-catatan textarea { width: 100%; border-radius: 12px; border: 1px solid var(--garis); background: rgba(255,255,255,0.09); color: var(--teks); padding: 10px 12px; font-family: inherit; outline: none; }
-    body.terang .form-catatan input, body.terang .form-catatan textarea { background: rgba(255,255,255,0.8); color: #261d2e; }
-    .form-catatan textarea { min-height: 70px; resize: none; }
+    .form-catatan label { font-size: 0.74rem; color: var(--aksen); font-weight: 600; }
+    .form-catatan input, .form-catatan textarea { width: 100%; border-radius: 12px; border: 1px solid var(--garis); background: var(--surface-strong); color: var(--teks); padding: 10px 12px; font-family: inherit; outline: none; }
+    .form-catatan textarea { min-height: 68px; resize: none; }
     .list-catatan { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .card-catatan { position: relative; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--garis); }
+    .card-catatan { padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--garis); }
     .card-catatan strong { display: block; font-size: 0.8rem; color: var(--aksen); margin-bottom: 2px; }
     .card-catatan p { font-size: 0.84rem; line-height: 1.45; white-space: pre-wrap; }
   </style>
@@ -473,7 +375,7 @@
         <button class="btn-chip" onclick="masukGaleriDariAdmin()">← Kembali</button>
         <div>
           <h2>Dashboard Admin</h2>
-          <small style="color:var(--teks-muted)">Upload foto langsung ke Supabase, cek like &amp; komentar, serta kelola catatan</small>
+          <small style="color:var(--teks-muted)">Upload foto ke Supabase, cek like &amp; komentar, kelola catatan</small>
         </div>
       </div>
       <div class="aksi">
@@ -542,8 +444,8 @@
 
     <div class="bar-kontrol">
       <button class="btn-mini" onclick="ubahArah(-1)">↺ Kiri</button>
-      <button class="btn-mini on" id="btnPelan" onclick="setKecepatan(1.0, this)">Sedang</button>
-      <button class="btn-mini" id="btnSedang" onclick="setKecepatan(2.0, this)">Cepat</button>
+      <button class="btn-mini on" id="btnPelan" onclick="setKecepatan(0.18, this)">Pelan</button>
+      <button class="btn-mini" id="btnSedang" onclick="setKecepatan(0.42, this)">Sedang</button>
       <button class="btn-mini" onclick="ubahArah(1)">Kanan ↻</button>
     </div>
 
@@ -551,6 +453,7 @@
       <div class="ticker-rel" id="tickerRel"></div>
     </div>
 
+    <div class="footer-note" id="footerNote">Terhubung ke Supabase • Tersinkron di semua perangkat</div>
   </div>
 
   <!-- MODAL KONFIRMASI HAPUS FOTO -->
@@ -558,9 +461,7 @@
     <div class="box-panel" onclick="event.stopPropagation()">
       <button class="modal-close" type="button" onclick="tutupKonfirmasiHapus()">✕</button>
       <h3>Hapus Foto</h3>
-      <p id="hapusFotoText" style="font-size:0.9rem;line-height:1.5;color:var(--teks-muted)">
-        Yakin untuk hapus foto ini?
-      </p>
+      <p id="hapusFotoText" style="font-size:0.9rem;line-height:1.5;color:var(--teks-muted)">Yakin untuk hapus foto ini?</p>
       <div class="confirm-actions">
         <button class="btn-batal" type="button" onclick="tutupKonfirmasiHapus()">Batal</button>
         <button class="btn-simpan" type="button" onclick="konfirmasiHapusFotoYa()">Ya, Hapus</button>
@@ -574,7 +475,10 @@
       <button class="modal-close" type="button" onclick="bukaLogin(false)">✕</button>
       <h3>Login Admin</h3>
       <label for="adminPass">Password Admin</label>
-      <input id="adminPass" type="password" placeholder="Masukkan password admin..." required />
+      <div class="pass-wrap">
+        <input id="adminPass" type="password" placeholder="Masukkan password admin..." required />
+        <button type="button" class="pass-eye" id="btnTogglePass" onclick="toggleLihatPassword()" title="Lihat password">👁</button>
+      </div>
       <div class="error-msg" id="loginErr"></div>
       <button class="btn-simpan" type="submit">Masuk Admin</button>
     </form>
@@ -584,9 +488,7 @@
   <div class="modal" id="modal" onclick="tutupModal()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <button class="modal-close" type="button" onclick="tutupModal()">✕</button>
-      <div class="modal-photo-frame">
-        <img id="imgModal" src="" alt="" />
-      </div>
+      <div class="modal-photo-frame"><img id="imgModal" src="" alt="" /></div>
       <div class="modal-social">
         <div class="modal-social-head">
           <strong id="modalFotoLabel" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem">#01</strong>
@@ -626,7 +528,6 @@
   </aside>
 
   <script>
-    // === KONFIGURASI SUPABASE ===
     const SUPABASE_URL = "https://nkqehqheydkcehhhyfma.supabase.co";
     const SUPABASE_KEY = "sb_publishable_pJWW4uOHalp4JsGQCmmD7Q_T5TAc9VL";
     const BUCKET_NAME = "memories";
@@ -691,13 +592,8 @@
     let pendingDeleteFotoIdx = null;
     let isAdmin = (() => { try { return localStorage.getItem(ADMIN_KEY) === "1"; } catch { return false; } })();
 
-    function getLikedMap() {
-      try { return JSON.parse(localStorage.getItem(LIKED_LOCAL_KEY) || "{}"); }
-      catch { return {}; }
-    }
-    function setLikedMap(map) {
-      try { localStorage.setItem(LIKED_LOCAL_KEY, JSON.stringify(map)); } catch {}
-    }
+    function getLikedMap() { try { return JSON.parse(localStorage.getItem(LIKED_LOCAL_KEY) || "{}"); } catch { return {}; } }
+    function setLikedMap(map) { try { localStorage.setItem(LIKED_LOCAL_KEY, JSON.stringify(map)); } catch {} }
 
     function kompresKeBlob(file, maxW = 1280, quality = 0.82) {
       return new Promise((resolve, reject) => {
@@ -720,7 +616,6 @@
       });
     }
 
-    // === MUAT DATA DARI SUPABASE ===
     async function muatSemuaData() {
       try {
         const [resPhotos, resComments, resNotes, resProfiles] = await Promise.all([
@@ -730,9 +625,8 @@
           sb.from("memories_profiles").select("*")
         ]);
 
-        if (resPhotos.data && resPhotos.data.length > 0) {
-          koleksi = resPhotos.data;
-        } else if (!resPhotos.error) {
+        if (resPhotos.data && resPhotos.data.length > 0) koleksi = resPhotos.data;
+        else if (!resPhotos.error) {
           await sb.from("memories_photos").insert(defaultFoto);
           koleksi = [...defaultFoto];
         }
@@ -744,27 +638,22 @@
             commentsByPhoto[c.photo_id].push(c);
           });
         }
-
         if (resNotes.data) notesList = resNotes.data;
-
         if (resProfiles.data && resProfiles.data.length > 0) {
           const map = {};
           resProfiles.data.forEach(r => { map[r.id] = r.data; });
           profilList = profilAwal.map(p => map[p.id] ? map[p.id] : p);
         }
-
         document.getElementById("footerNote").textContent = "Terhubung ke Supabase • Tersinkron di semua perangkat";
       } catch (err) {
-        console.error("Supabase load error:", err);
+        console.error(err);
         document.getElementById("footerNote").textContent = "Gagal konek Supabase — cek koneksi internet";
       }
-
       susunOrbit();
       renderCatatan();
       if (isAdmin && pageAdmin.classList.contains("buka")) renderAdminPage();
     }
 
-    // === UPLOAD FOTO KE SUPABASE STORAGE ===
     async function uploadFotoBaru(e) {
       if (!isAdmin) return;
       const files = Array.from(e.target.files || []);
@@ -778,27 +667,18 @@
           const blob = await kompresKeBlob(file);
           const id = `up_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           const path = `photos/${id}.jpg`;
-
-          const { error: upErr } = await sb.storage.from(BUCKET_NAME).upload(path, blob, {
-            contentType: "image/jpeg",
-            upsert: false
-          });
+          const { error: upErr } = await sb.storage.from(BUCKET_NAME).upload(path, blob, { contentType: "image/jpeg", upsert: false });
           if (upErr) throw upErr;
-
           const { data: pub } = sb.storage.from(BUCKET_NAME).getPublicUrl(path);
           const label = `#${String(koleksi.length + 1).padStart(2, "0")}`;
           const newRow = { id, src: pub.publicUrl, label, likes: 0 };
-
           const { error: dbErr } = await sb.from("memories_photos").insert(newRow);
           if (dbErr) throw dbErr;
-
           koleksi.unshift(newRow);
         } catch (err) {
-          console.error(err);
-          alert("Gagal upload foto ke Supabase: " + (err.message || err));
+          alert("Gagal upload foto: " + (err.message || err));
         }
       }
-
       e.target.value = "";
       titleEl.textContent = oldTitle;
       susunOrbit();
@@ -818,9 +698,7 @@
     function syncTemaLabel() {
       const isTerang = document.body.classList.contains("terang");
       const label = isTerang ? "☀️ Terang" : "🌙 Gelap";
-      document.querySelectorAll(".btn-tema-sync").forEach(btn => {
-        btn.textContent = label;
-      });
+      document.querySelectorAll(".btn-tema-sync").forEach(btn => { btn.textContent = label; });
     }
     function toggleTemaAtas() {
       const nextTerang = !document.body.classList.contains("terang");
@@ -828,31 +706,29 @@
       try { localStorage.setItem(TEMA_KEY, nextTerang ? "terang" : "gelap"); } catch {}
       syncTemaLabel();
     }
-    (() => {
-      try { if (localStorage.getItem(TEMA_KEY) === "terang") document.body.classList.add("terang"); } catch {}
-      syncTemaLabel();
-    })();
+    (() => { try { if (localStorage.getItem(TEMA_KEY) === "terang") document.body.classList.add("terang"); } catch {} syncTemaLabel(); })();
 
     function syncNav() { btnAdminNav.textContent = isAdmin ? "Dashboard Admin" : "Login Admin"; }
-    function tutupSemuaHalaman() {
-      pagePilihProfil.classList.remove("buka");
-      pageProfilDetail.classList.remove("buka");
-      pageAdmin.classList.remove("buka");
-    }
-
-    function putarMusikSafe() {
-      musik.play()
-        .then(() => { musikAktif = true; btnMusik.textContent = "♪ On"; })
-        .catch(() => { musikAktif = false; btnMusik.textContent = "♪ Off"; });
-    }
-
+    function tutupSemuaHalaman() { pagePilihProfil.classList.remove("buka"); pageProfilDetail.classList.remove("buka"); pageAdmin.classList.remove("buka"); }
+    function putarMusikSafe() { musik.play().then(() => { musikAktif = true; btnMusik.textContent = "♪ On"; }).catch(() => { musikAktif = false; btnMusik.textContent = "♪ Off"; }); }
     function lihatKenangan() { intro.classList.add("hilang"); putarMusikSafe(); }
 
     function bukaLogin(buka) {
       document.getElementById("loginErr").textContent = "";
-      document.getElementById("adminPass").value = "";
+      const inp = document.getElementById("adminPass");
+      inp.value = "";
+      inp.type = "password";
+      document.getElementById("btnTogglePass").textContent = "👁";
       document.getElementById("modalLogin").classList.toggle("buka", buka);
-      if (buka) setTimeout(() => document.getElementById("adminPass").focus(), 120);
+      if (buka) setTimeout(() => inp.focus(), 120);
+    }
+
+    function toggleLihatPassword() {
+      const inp = document.getElementById("adminPass");
+      const btn = document.getElementById("btnTogglePass");
+      const hidden = inp.type === "password";
+      inp.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "🙈" : "👁";
     }
 
     function prosesLogin(e) {
@@ -873,7 +749,6 @@
     function bukaAdmin(buka) { tutupSemuaHalaman(); pageAdmin.classList.toggle("buka", buka); if (buka) renderAdminPage(); }
     function masukGaleriDariAdmin() { tutupSemuaHalaman(); putarMusikSafe(); }
     function logoutAdmin() { isAdmin = false; adminCatatanTerbuka = false; try { localStorage.removeItem(ADMIN_KEY); } catch {} tutupSemuaHalaman(); syncNav(); }
-
     function toggleAdminCatatan(buka) {
       adminCatatanTerbuka = typeof buka === "boolean" ? buka : !adminCatatanTerbuka;
       document.getElementById("adminCatatanBox").classList.toggle("buka", adminCatatanTerbuka);
@@ -881,7 +756,6 @@
       if (adminCatatanTerbuka) renderAdminCatatan();
     }
 
-    // === PROFIL 6 FASE ===
     function bukaPilihProfil() {
       tutupSemuaHalaman();
       document.getElementById("pick3Grid").innerHTML = profilList.map((p, i) => `
@@ -901,26 +775,19 @@
       tutupSemuaHalaman();
       const p = profilList[i];
       document.getElementById("detailNama").textContent = `Profil ${p.nama}`;
-
       document.getElementById("faseNav").innerHTML = `
         <img class="fase-avatar" src="${esc(p.fase[0].foto)}" alt="" onerror="this.style.opacity='0.2'" />
-        <div class="fase-chips">
-          ${p.fase.map((f, idx) => `<button class="fase-chip" onclick="lompatKeFase(${idx})">${esc(f.judul)}</button>`).join("")}
-        </div>
+        <div class="fase-chips">${p.fase.map((f, idx) => `<button class="fase-chip" onclick="lompatKeFase(${idx})">${esc(f.judul)}</button>`).join("")}</div>
       `;
-
       document.getElementById("timelineWrap").innerHTML = p.fase.map((f, idx) => `
         <article class="fase-section" id="faseSec-${idx}">
           <span class="fase-badge">${esc(f.judul)}</span>
-          <div class="fase-photo-wrap">
-            <img src="${esc(f.foto)}" alt="" onerror="this.style.opacity='0.18'" />
-          </div>
+          <div class="fase-photo-wrap"><img src="${esc(f.foto)}" alt="" onerror="this.style.opacity='0.18'" /></div>
           <h3>${esc(f.judul)}</h3>
           <div class="fase-sub">${esc(f.sub)}</div>
           <p class="fase-cerita">“${esc(f.cerita)}”</p>
         </article>
       `).join("");
-
       const editBox = document.getElementById("editProfilBox");
       editBox.style.display = isAdmin ? "flex" : "none";
       if (isAdmin) {
@@ -937,27 +804,17 @@
       faseAktifIdx = idx;
       const el = document.getElementById(`faseSec-${idx}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (isAdmin) {
-        document.getElementById("edFaseSelect").value = String(idx);
-        isiFormFase();
-      }
+      if (isAdmin) { document.getElementById("edFaseSelect").value = String(idx); isiFormFase(); }
     }
-
     function isiFormFase() {
       faseAktifIdx = Number(document.getElementById("edFaseSelect").value || 0);
       const f = profilList[profilIdx].fase[faseAktifIdx];
       document.getElementById("edFaseSub").value = f.sub;
       document.getElementById("edFaseCerita").value = f.cerita;
     }
-
     async function simpanProfilKeSupabase(profilObj) {
-      await sb.from("memories_profiles").upsert({
-        id: profilObj.id,
-        data: profilObj,
-        updated_at: new Date().toISOString()
-      });
+      await sb.from("memories_profiles").upsert({ id: profilObj.id, data: profilObj, updated_at: new Date().toISOString() });
     }
-
     async function simpanFaseDetail() {
       if (!isAdmin) return;
       const p = profilList[profilIdx];
@@ -967,7 +824,6 @@
       await simpanProfilKeSupabase(p);
       bukaHalamanProfil(profilIdx);
     }
-
     async function gantiFotoFase(e) {
       if (!isAdmin) return;
       const file = e.target.files && e.target.files[0];
@@ -976,44 +832,32 @@
         const blob = await kompresKeBlob(file, 960, 0.82);
         const p = profilList[profilIdx];
         const path = `profiles/${p.id}_${faseAktifIdx}_${Date.now()}.jpg`;
-        const { error } = await sb.storage.from(BUCKET_NAME).upload(path, blob, {
-          contentType: "image/jpeg",
-          upsert: true
-        });
+        const { error } = await sb.storage.from(BUCKET_NAME).upload(path, blob, { contentType: "image/jpeg", upsert: true });
         if (error) throw error;
         const { data: pub } = sb.storage.from(BUCKET_NAME).getPublicUrl(path);
         p.fase[faseAktifIdx].foto = pub.publicUrl;
         await simpanProfilKeSupabase(p);
         bukaHalamanProfil(profilIdx);
-      } catch (err) {
-        alert("Gagal upload foto profil: " + (err.message || err));
-      }
+      } catch (err) { alert("Gagal upload foto profil: " + (err.message || err)); }
       e.target.value = "";
     }
 
-    // === DASHBOARD ADMIN ===
     function renderAdminPage() {
       const aktifCount = notesList.filter(d => d.tampil !== false).length;
       const totalLikes = koleksi.reduce((acc, f) => acc + (f.likes || 0), 0);
       const totalComments = Object.values(commentsByPhoto).reduce((acc, arr) => acc + arr.length, 0);
-
       document.getElementById("adminStats").innerHTML = `
         <div class="stat-box"><small>Total Foto</small><strong>${koleksi.length}</strong></div>
         <div class="stat-box"><small>Catatan</small><strong>${aktifCount} / ${notesList.length}</strong></div>
         <div class="stat-box"><small>Total Like &amp; Komen</small><strong>♥ ${totalLikes} • 💬 ${totalComments}</strong></div>
       `;
-      const noteSub = document.getElementById("noteZoneSub");
-      if (noteSub) noteSub.textContent = `${aktifCount} ditampilkan dari ${notesList.length} catatan • Klik untuk kelola`;
-
+      document.getElementById("noteZoneSub").textContent = `${aktifCount} ditampilkan dari ${notesList.length} catatan • Klik untuk kelola`;
       document.getElementById("listFotoAdmin").innerHTML = koleksi.map((item, i) => {
         const komenCount = (commentsByPhoto[item.id] || []).length;
         return `
           <div class="foto-tile" onclick="moved=false; bukaModal('${item.id}')">
             <img src="${item.src}" alt="" onerror="this.style.opacity='0.15'" />
-            <div class="foto-tile-stats">
-              <span>♥ ${item.likes || 0}</span>
-              <span>💬 ${komenCount}</span>
-            </div>
+            <div class="foto-tile-stats"><span>♥ ${item.likes || 0}</span><span>💬 ${komenCount}</span></div>
             <button class="btn-del-tile" onclick="event.stopPropagation(); mintaHapusFoto(${i})">✕</button>
           </div>
         `;
@@ -1023,25 +867,17 @@
 
     function renderAdminCatatan() {
       const box = document.getElementById("adminListCatatan");
-      if (!notesList.length) {
-        box.innerHTML = `<small style="color:var(--teks-muted);font-style:italic">Belum ada catatan masuk.</small>`;
-        return;
-      }
+      if (!notesList.length) { box.innerHTML = `<small style="color:var(--teks-muted);font-style:italic">Belum ada catatan masuk.</small>`; return; }
       box.innerHTML = notesList.map((d, i) => {
         const tampil = d.tampil !== false;
         return `
           <div class="admin-note-item ${tampil ? "" : "hidden-note"}">
             <div style="flex:1;min-width:0">
-              <strong style="color:var(--aksen);font-size:0.86rem">
-                ${esc(d.nama)}
-                <span class="note-badge ${tampil ? "on" : "off"}">${tampil ? "Ditampilkan" : "Disembunyikan"}</span>
-              </strong>
+              <strong style="color:var(--aksen);font-size:0.86rem">${esc(d.nama)}<span class="note-badge ${tampil ? "on" : "off"}">${tampil ? "Ditampilkan" : "Disembunyikan"}</span></strong>
               <p style="font-size:0.86rem;line-height:1.45;margin-top:4px;white-space:pre-wrap">${esc(d.pesan)}</p>
             </div>
-            <div class="aksi" style="flex-shrink:0">
-              <button class="btn-mini ${tampil ? "" : "on"}" onclick="toggleTampilCatatan(${i})">
-                ${tampil ? "Sembunyikan" : "Tampilkan"}
-              </button>
+            <div class="aksi">
+              <button class="btn-mini ${tampil ? "" : "on"}" onclick="toggleTampilCatatan(${i})">${tampil ? "Sembunyikan" : "Tampilkan"}</button>
               <button class="btn-mini" onclick="hapusCatatan(${i})">Hapus</button>
             </div>
           </div>
@@ -1052,71 +888,45 @@
     async function toggleTampilCatatan(i) {
       if (!isAdmin || !notesList[i]) return;
       const note = notesList[i];
-      const nextTampil = note.tampil === false ? true : false;
-      note.tampil = nextTampil;
-      renderCatatan();
-      renderAdminPage();
-      await sb.from("memories_notes").update({ tampil: nextTampil }).eq("id", note.id);
+      note.tampil = note.tampil === false ? true : false;
+      renderCatatan(); renderAdminPage();
+      await sb.from("memories_notes").update({ tampil: note.tampil }).eq("id", note.id);
     }
 
     function mintaHapusFoto(i) {
-      if (!isAdmin) return;
-      if (koleksi.length <= 1) {
-        alert("Minimal harus ada 1 foto tersisa di galeri.");
-        return;
-      }
+      if (!isAdmin || koleksi.length <= 1) return;
       pendingDeleteFotoIdx = i;
-      const label = koleksi[i] && koleksi[i].label ? koleksi[i].label : `#${i + 1}`;
-      document.getElementById("hapusFotoText").textContent = `Yakin untuk hapus foto ${label}? Foto akan ikut terhapus di semua perangkat.`;
+      document.getElementById("hapusFotoText").textContent = `Yakin untuk hapus foto ${koleksi[i]?.label || `#${i + 1}`}?`;
       document.getElementById("modalHapusFoto").classList.add("buka");
     }
-
-    function tutupKonfirmasiHapus() {
-      pendingDeleteFotoIdx = null;
-      document.getElementById("modalHapusFoto").classList.remove("buka");
-    }
-
+    function tutupKonfirmasiHapus() { pendingDeleteFotoIdx = null; document.getElementById("modalHapusFoto").classList.remove("buka"); }
     async function konfirmasiHapusFotoYa() {
-      if (!isAdmin || pendingDeleteFotoIdx === null || koleksi.length <= 1) {
-        tutupKonfirmasiHapus();
-        return;
-      }
+      if (!isAdmin || pendingDeleteFotoIdx === null || koleksi.length <= 1) { tutupKonfirmasiHapus(); return; }
       const target = koleksi[pendingDeleteFotoIdx];
       koleksi.splice(pendingDeleteFotoIdx, 1);
-      tutupKonfirmasiHapus();
-      susunOrbit();
-      renderAdminPage();
-
-      if (target && target.id) {
-        await sb.from("memories_photos").delete().eq("id", target.id);
-        delete commentsByPhoto[target.id];
-      }
+      tutupKonfirmasiHapus(); susunOrbit(); renderAdminPage();
+      if (target?.id) { await sb.from("memories_photos").delete().eq("id", target.id); delete commentsByPhoto[target.id]; }
     }
 
-    // === ORBIT 3D (SESUAI RASIO PER FOTO) ===
     const stageOrbit = document.getElementById("stageOrbit"), orbitRing = document.getElementById("orbitRing"), totalFotoPill = document.getElementById("totalFotoPill");
-    let kartuEls = [], sudutKartu = [], radiusAktif = 380, rotY = 0;
+    let kartuEls = [], sudutKartu = [], radiusAktif = 320, rotY = 0;
 
     function terapkanRasioKartu(el, img) {
       if (!img || !img.naturalWidth || !img.naturalHeight) return;
       const isMobile = window.innerWidth < 640;
-      const baseW = isMobile ? 132 : 168;
+      const baseW = isMobile ? 126 : 168;
       const ratio = img.naturalWidth / img.naturalHeight;
-
-      let cardW = baseW;
-      let cardH = Math.round(baseW * 1.26);
-
+      let cardW = baseW, cardH = Math.round(baseW * 1.24);
       if (ratio > 1.18) {
-        cardW = Math.round(baseW * 1.24);
-        cardH = Math.round(cardW / Math.min(ratio, 1.65)) + 34;
+        cardW = Math.round(baseW * 1.22);
+        cardH = Math.round(cardW / Math.min(ratio, 1.6)) + 30;
       } else if (ratio < 0.82) {
-        cardW = Math.round(baseW * 0.94);
-        cardH = Math.min(Math.round(baseW * 1.48), Math.round(cardW / Math.max(ratio, 0.62)) + 34);
+        cardW = Math.round(baseW * 0.92);
+        cardH = Math.min(Math.round(baseW * 1.42), Math.round(cardW / Math.max(ratio, 0.65)) + 30);
       } else {
         cardW = baseW;
-        cardH = baseW + 34;
+        cardH = baseW + 30;
       }
-
       el.style.setProperty("--card-w", `${cardW}px`);
       el.style.setProperty("--card-h", `${cardH}px`);
     }
@@ -1124,20 +934,17 @@
     function susunOrbit() {
       totalFotoPill.textContent = `${koleksi.length} Kenangan`;
       const isMobile = window.innerWidth < 640, n = Math.max(koleksi.length, 3);
-      const cardW = isMobile ? 132 : 168, cardH = Math.round(cardW * 1.26);
+      const cardW = isMobile ? 126 : 168, cardH = Math.round(cardW * 1.24);
       orbitRing.style.setProperty("--card-w", `${cardW}px`); orbitRing.style.setProperty("--card-h", `${cardH}px`);
-      radiusAktif = Math.max(isMobile ? 225 : 320, Math.round((cardW * 1.24 + 34) / (2 * Math.tan(Math.PI / n))));
+      radiusAktif = Math.max(isMobile ? 210 : 320, Math.round((cardW * 1.22 + 30) / (2 * Math.tan(Math.PI / n))));
       const sudut = 360 / n;
       sudutKartu = koleksi.map((_, i) => i * sudut);
-      orbitRing.innerHTML = koleksi.map((item, i) => {
-        const tilt = (i % 2 === 0 ? -3.5 : 3.5);
-        return `
-          <div class="orbit-card" data-id="${esc(item.id)}" data-tilt="${tilt}">
-            <div class="orbit-img-box"><img src="${item.src}" alt="" decoding="async" onerror="this.style.opacity='0.15'" /></div>
-            <div class="orbit-tag"><span>${esc(item.label || `#${i + 1}`)}</span><span>♡</span></div>
-          </div>
-        `;
-      }).join("");
+      orbitRing.innerHTML = koleksi.map((item, i) => `
+        <div class="orbit-card" data-id="${esc(item.id)}" data-tilt="${i % 2 === 0 ? -3.5 : 3.5}">
+          <div class="orbit-img-box"><img src="${item.src}" alt="" decoding="async" onerror="this.style.opacity='0.15'" /></div>
+          <div class="orbit-tag"><span>${esc(item.label || `#${i + 1}`)}</span><span>♡</span></div>
+        </div>
+      `).join("");
       kartuEls = Array.from(orbitRing.querySelectorAll(".orbit-card"));
       kartuEls.forEach(el => {
         el.onclick = () => bukaModal(el.dataset.id);
@@ -1167,7 +974,7 @@
       rotY = 0; susunOrbit();
     }
 
-    let kecepatan = 1.0, arah = 1, berputar = true, dragging = false, startX = 0, moved = false;
+    let kecepatan = 0.18, arah = 1, berputar = true, dragging = false, startX = 0, moved = false;
     (function putarTerus() {
       if (berputar && !dragging) rotY += kecepatan * arah;
       orbitRing.style.transform = `translateZ(${-Math.round(radiusAktif * 0.65)}px) rotateX(-5deg) rotateY(${rotY}deg)`;
@@ -1179,11 +986,7 @@
     window.addEventListener("pointermove", e => { if (!dragging) return; const dx = e.clientX - startX; if (Math.abs(dx) > 5) moved = true; rotY += dx * 0.35; startX = e.clientX; });
     window.addEventListener("pointerup", () => { dragging = false; });
 
-    // === MODAL FOTO + LIKE & KOMENTAR ===
-    function getFotoById(id) {
-      return koleksi.find(f => f.id === id);
-    }
-
+    function getFotoById(id) { return koleksi.find(f => f.id === id); }
     function bukaModal(photoId) {
       if (moved) return;
       const foto = getFotoById(photoId);
@@ -1199,38 +1002,26 @@
     function renderSocialModal() {
       const foto = getFotoById(fotoAktifId);
       if (!foto) return;
-      const likedMap = getLikedMap();
-      const isLiked = Boolean(likedMap[fotoAktifId]);
+      const isLiked = Boolean(getLikedMap()[fotoAktifId]);
       const likes = foto.likes || 0;
       const comments = commentsByPhoto[fotoAktifId] || [];
-
-      const btn = document.getElementById("btnLikeFoto");
-      btn.classList.toggle("liked", isLiked);
+      document.getElementById("btnLikeFoto").classList.toggle("liked", isLiked);
       document.getElementById("likeIcon").textContent = isLiked ? "♥" : "♡";
       document.getElementById("likeCount").textContent = likes;
-
       const adminSummary = document.getElementById("modalAdminSummary");
       adminSummary.classList.toggle("show", isAdmin);
       if (isAdmin) {
         document.getElementById("adminLikeSummary").textContent = `♥ ${likes} Like`;
         document.getElementById("adminCommentSummary").textContent = `💬 ${comments.length} Komentar`;
       }
-
       const list = document.getElementById("modalComments");
-      if (!comments.length) {
-        list.innerHTML = `<small style="color:var(--teks-muted);font-style:italic">Belum ada komentar. Jadilah yang pertama!</small>`;
-        return;
-      }
-      list.innerHTML = comments.map((c, idx) => `
+      list.innerHTML = comments.length ? comments.map((c, idx) => `
         <div class="comment-item">
-          ${isAdmin ? `<button class="comment-del" type="button" onclick="hapusKomentarFoto(${idx})" title="Hapus">✕</button>` : ""}
-          <div class="comment-meta">
-            <strong>${esc(c.nama)}</strong>
-            <span class="comment-time">${esc(c.waktu || "")}</span>
-          </div>
+          ${isAdmin ? `<button class="comment-del" type="button" onclick="hapusKomentarFoto(${idx})">✕</button>` : ""}
+          <div class="comment-meta"><strong>${esc(c.nama)}</strong><span class="comment-time">${esc(c.waktu || "")}</span></div>
           <p>${esc(c.teks)}</p>
         </div>
-      `).join("");
+      `).join("") : `<small style="color:var(--teks-muted);font-style:italic">Belum ada komentar. Jadilah yang pertama!</small>`;
     }
 
     async function toggleLikeFoto() {
@@ -1240,11 +1031,9 @@
       const nextLiked = !likedMap[fotoAktifId];
       likedMap[fotoAktifId] = nextLiked;
       setLikedMap(likedMap);
-
       foto.likes = Math.max(0, (foto.likes || 0) + (nextLiked ? 1 : -1));
       renderSocialModal();
       if (isAdmin) renderAdminPage();
-
       await sb.from("memories_photos").update({ likes: foto.likes }).eq("id", foto.id);
     }
 
@@ -1255,17 +1044,8 @@
       const teks = document.getElementById("komenTeks").value.trim();
       if (!nama || !teks) return;
       const waktu = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-
-      const { data, error } = await sb.from("memories_comments")
-        .insert({ photo_id: fotoAktifId, nama, teks, waktu })
-        .select()
-        .single();
-
-      if (error) {
-        alert("Gagal kirim komentar: " + error.message);
-        return;
-      }
-
+      const { data, error } = await sb.from("memories_comments").insert({ photo_id: fotoAktifId, nama, teks, waktu }).select().single();
+      if (error) { alert("Gagal kirim komentar: " + error.message); return; }
       if (!commentsByPhoto[fotoAktifId]) commentsByPhoto[fotoAktifId] = [];
       commentsByPhoto[fotoAktifId].unshift(data);
       document.getElementById("komenTeks").value = "";
@@ -1276,11 +1056,10 @@
     async function hapusKomentarFoto(idx) {
       if (!isAdmin || !fotoAktifId) return;
       const arr = commentsByPhoto[fotoAktifId];
-      if (!arr || !arr[idx]) return;
+      if (!arr?.[idx]) return;
       const target = arr[idx];
       arr.splice(idx, 1);
-      renderSocialModal();
-      renderAdminPage();
+      renderSocialModal(); renderAdminPage();
       await sb.from("memories_comments").delete().eq("id", target.id);
     }
 
@@ -1293,12 +1072,8 @@
       document.getElementById("btnSedang").classList.toggle("on", val === 0.42);
       if (el) el.classList.add("on");
     }
-    function toggleMusik() {
-      if (musikAktif) { musik.pause(); musikAktif = false; btnMusik.textContent = "♪ Off"; }
-      else { putarMusikSafe(); }
-    }
+    function toggleMusik() { if (musikAktif) { musik.pause(); musikAktif = false; btnMusik.textContent = "♪ Off"; } else putarMusikSafe(); }
 
-    // === CATATAN PENGUNJUNG ===
     const drawer = document.getElementById("drawer"), namaInput = document.getElementById("nama"), pesanInput = document.getElementById("pesan");
     const errorMsg = document.getElementById("errorMsg"), listCatatan = document.getElementById("listCatatan"), tickerRel = document.getElementById("tickerRel");
     function esc(s) { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
@@ -1306,11 +1081,7 @@
 
     function renderTicker(data) {
       const publik = data.filter(d => d.tampil !== false);
-      if (!publik.length) {
-        tickerRel.style.setProperty("--durasi-pesan", "18s");
-        tickerRel.innerHTML = `<span class="ticker-kosong">Belum ada catatan yang ditampilkan.</span>`;
-        return;
-      }
+      if (!publik.length) { tickerRel.style.setProperty("--durasi-pesan", "18s"); tickerRel.innerHTML = `<span class="ticker-kosong">Belum ada catatan yang ditampilkan.</span>`; return; }
       const blok = publik.map(d => `<span class="ticker-pesan"><strong>${esc(d.nama)}:</strong>${esc(d.pesan)}</span>`).join('<span style="opacity:.45">♡</span>');
       tickerRel.innerHTML = `${blok}<span style="opacity:.45">♡</span>${blok}`;
       const total = publik.reduce((a, b) => a + b.nama.length + b.pesan.length, 0);
@@ -1319,12 +1090,7 @@
 
     function renderCatatan() {
       const publik = notesList.filter(d => d.tampil !== false);
-      listCatatan.innerHTML = publik.map((d) => `
-        <div class="card-catatan">
-          <strong>${esc(d.nama)}</strong>
-          <p>${esc(d.pesan)}</p>
-        </div>
-      `).join("");
+      listCatatan.innerHTML = publik.map(d => `<div class="card-catatan"><strong>${esc(d.nama)}</strong><p>${esc(d.pesan)}</p></div>`).join("");
       renderTicker(notesList);
     }
 
@@ -1333,29 +1099,16 @@
       const nama = namaInput.value.trim(), pesan = pesanInput.value.trim();
       if (!nama || !pesan) { errorMsg.textContent = "Nama dan catatan wajib diisi."; return; }
       errorMsg.textContent = "";
-
-      const { data, error } = await sb.from("memories_notes")
-        .insert({ nama, pesan, tampil: true })
-        .select()
-        .single();
-
-      if (error) {
-        errorMsg.textContent = "Gagal simpan ke server: " + error.message;
-        return;
-      }
-
-      notesList.unshift(data);
-      pesanInput.value = "";
-      renderCatatan();
+      const { data, error } = await sb.from("memories_notes").insert({ nama, pesan, tampil: true }).select().single();
+      if (error) { errorMsg.textContent = "Gagal simpan ke server: " + error.message; return; }
+      notesList.unshift(data); pesanInput.value = ""; renderCatatan();
       if (isAdmin) renderAdminPage();
     }
 
     async function hapusCatatan(i) {
       if (!isAdmin || !notesList[i]) return;
       const target = notesList[i];
-      notesList.splice(i, 1);
-      renderCatatan();
-      renderAdminPage();
+      notesList.splice(i, 1); renderCatatan(); renderAdminPage();
       await sb.from("memories_notes").delete().eq("id", target.id);
     }
 
